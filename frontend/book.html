@@ -59,11 +59,33 @@
             </dl>
             <p class="desc" style="white-space:pre-line">${esc(b.description)}</p>
             ${buttons}
+
+                    
+            <div id="chatBox" style="margin-top:12px"></div>
+            <p class="notice" id="msg"></p>
+
             <p class="notice" id="msg"></p>
           </div>
         </article>`;
 
       const msg = document.getElementById('msg');
+
+            // Chat: customers get "Message owner", the owner sees who wrote to them
+      const chatBox = document.getElementById('chatBox');
+      const me = await api('/profile');
+      if (me.ok) {
+        const myId = me.data.user.id;
+        const t = encodeURIComponent(b.title);
+        if (myId !== b.owner_id) {
+          chatBox.innerHTML = `<a class="btn" href="chat.html?book_id=${b.id}&title=${t}">Message owner</a>`;
+        } else {
+          const ch = await api('/chats');
+          const mine = (ch.ok ? ch.data : []).filter(c => c.book_id === b.id && c.i_am_owner);
+          chatBox.innerHTML = mine.length
+            ? mine.map(c => `<a class="btn" href="chat.html?book_id=${b.id}&customer_id=${c.customer_id}&title=${t}">Chat with ${esc(c.customer_name)}</a>`).join(' ')
+            : '<p>No messages yet.</p>';
+        }
+      }
 
       // Borrow -> POST /books/{id}/request
       const borrowBtn = document.getElementById('borrowBtn');
