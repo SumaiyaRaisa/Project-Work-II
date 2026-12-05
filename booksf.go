@@ -8,7 +8,7 @@ import (
 )
 
 //columns needed for books and b is a short form for books table 
-const bookColumns="b.id, b.title, b.author , b.genre, b.description, b.owner_id, b.for_lend, b.for_sale, b.price, b.status"
+const bookColumns="b.id, b.title, b.author , b.genre, b.description, b.owner_id, b.for_lend, b.for_sale, b.price, b.status,b.cover"
 
 //scanner lets scanbook work for both a single row and a row inside a loop
 type scanner interface{
@@ -20,7 +20,7 @@ type scanner interface{
 func scanBook(s scanner) (Book, error) {
 	var b Book
 	err := s.Scan(&b.ID, &b.Title, &b.Author, &b.Genre, &b.Description,
-		&b.OwnerID, &b.ForLend, &b.ForSale, &b.Price, &b.Status)
+		&b.OwnerID, &b.ForLend, &b.ForSale, &b.Price, &b.Status,&b.Cover)
 	return b, err
 }
 
