@@ -40,6 +40,7 @@ func main() {
 	mux.HandleFunc("POST /requests/{id}/approve", approveRequestHandler)
 	mux.HandleFunc("POST /requests/{id}/reject", rejectRequestHandler)
 	mux.HandleFunc("POST /requests/{id}/return", returnRequestHandler)
+	mux.HandleFunc("POST /requests/{id}/cancel", cancelRequestHandler)
 
 	// ---- Cart & checkout (buying books) ----
 	mux.HandleFunc("POST /cart/{bookId}", addToCartHandler)
@@ -51,6 +52,15 @@ func main() {
 	// ---- Ratings / reputation ----
 	mux.HandleFunc("POST /users/{id}/review", addReviewHandler)
 
+	// ---- Chat ----
+	mux.HandleFunc("POST /books/{id}/messages", sendMessageHandler)
+	mux.HandleFunc("GET /books/{id}/messages", getMessagesHandler)
+	mux.HandleFunc("GET /chats", myChatsHandler)
+
+	mux.HandleFunc("POST /books/{id}/cover", uploadCoverHandler)
+	mux.Handle("GET /uploads/", http.StripPrefix("/uploads/", http.FileServer(http.Dir("./uploads"))))
+
+		
 	mux.Handle("/", http.FileServer(http.Dir("./frontend")))
 
 	fmt.Println("BookShare server running on http://localhost:8080")
