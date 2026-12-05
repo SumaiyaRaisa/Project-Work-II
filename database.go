@@ -110,6 +110,15 @@ func createTables() {
 			text        TEXT NOT NULL,
 			created_at  TEXT NOT NULL
 		)`,
+		// Notifications (one bell message for one user)
+		`CREATE TABLE IF NOT EXISTS notifications (
+			id         INTEGER PRIMARY KEY AUTOINCREMENT,
+			user_id    INTEGER NOT NULL,
+			text       TEXT NOT NULL,
+			link       TEXT NOT NULL DEFAULT '',
+			is_read    INTEGER NOT NULL DEFAULT 0,
+			created_at TEXT NOT NULL
+		)`,
 	}
 
 	for _, statement := range tables {

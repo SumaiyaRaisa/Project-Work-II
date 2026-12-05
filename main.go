@@ -57,6 +57,10 @@ func main() {
 	mux.HandleFunc("GET /books/{id}/messages", getMessagesHandler)
 	mux.HandleFunc("GET /chats", myChatsHandler)
 
+	// ---- Notifications ----
+	mux.HandleFunc("GET /notifications", myNotificationsHandler)
+	mux.HandleFunc("POST /notifications/read", readNotificationsHandler)
+
 	mux.HandleFunc("POST /books/{id}/cover", uploadCoverHandler)
 	mux.Handle("GET /uploads/", http.StripPrefix("/uploads/", http.FileServer(http.Dir("./uploads"))))
 

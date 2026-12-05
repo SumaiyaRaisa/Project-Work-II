@@ -75,3 +75,59 @@ async function uploadCover(bookId, fileInput) {
 
 // Cover markup: real image if the book has one, otherwise the first letter.
 const coverHtml = (b) => b.cover ? `<img src="${esc(b.cover)}" alt="">` : `<span>${esc(b.title.charAt(0))}</span>`;
+// ---- Notification bell (only for logged-in users) ----
+(function () {
+  if (!localStorage.getItem('token')) return;
+  const nav = document.querySelector('nav');
+  if (!nav) return; // pages without a menu bar skip the bell
+
+  // Build the bell button and the drop-down list
+  const wrap = document.createElement('span');
+  wrap.className = 'bell-wrap';
+  wrap.innerHTML = '<button class="bell-btn" id="bellBtn" aria-label="Notifications">🔔<span class="bell-count" id="bellCount" hidden>0</span></button>' +
+                   '<div class="bell-panel" id="bellPanel" hidden></div>';
+  const themeBtn = document.getElementById('themeToggle');
+  if (themeBtn && themeBtn.parentNode === nav) themeBtn.before(wrap); else nav.appendChild(wrap);
+
+  const btn = document.getElementById('bellBtn');
+  const count = document.getElementById('bellCount');
+  const panel = document.getElementById('bellPanel');
+  let items = [];
+
+  // Draw the list inside the drop-down
+  function draw() {
+    panel.innerHTML = items.length ? items.map(n => `
+      <a class="bell-item ${n.is_read ? '' : 'unread'}" href="${esc(n.link || '#')}">
+        ${esc(n.text)}<small>${esc(n.created_at)}</small>
+      </a>`).join('') : '<p class="bell-empty">No notifications yet.</p>';
+  }
+
+  // Ask the server for my notifications (GET /notifications)
+  async function refresh() {
+    const r = await api('/notifications');
+    if (!r.ok) return; // not logged in or server problem: stay quiet
+    items = r.data.items || [];
+    const unread = r.data.unread || 0;
+    count.textContent = unread > 9 ? '9+' : unread;
+    count.hidden = unread === 0;
+    if (!panel.hidden) draw();
+  }
+
+  // Click the bell: open or close the list. Opening marks everything as read.
+  btn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    panel.hidden = !panel.hidden;
+    if (panel.hidden) return;
+    draw();
+    if (!count.hidden) {
+      count.hidden = true;
+      await api('/notifications/read', 'POST');
+    }
+  });
+
+  // Click anywhere else: close the list
+  document.addEventListener('click', (e) => { if (!wrap.contains(e.target)) panel.hidden = true; });
+
+  refresh();
+  setInterval(refresh, 10000); // check for new notifications every 10 seconds
+})();

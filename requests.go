@@ -103,6 +103,8 @@ func requestBookHandler(w http.ResponseWriter, r *http.Request) {
 
 	id, _ := result.LastInsertId()
 	request, _ := findRequestByID(int(id))
+	// tell the book's owner
+	addNotification(book.OwnerID, getUserName(userID)+" wants to borrow \""+book.Title+"\"", "requests.html")
 	sendJSON(w, http.StatusCreated, request)
 }
 

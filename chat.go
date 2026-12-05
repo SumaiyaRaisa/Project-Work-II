@@ -82,6 +82,14 @@ func sendMessageHandler(w http.ResponseWriter, r *http.Request) {
 		sendError(w, http.StatusInternalServerError, "could not send message")
 		return
 	}
+	// tell the other person in this chat
+	link := "chat.html?book_id=" + strconv.Itoa(bookID)
+	if userID == book.OwnerID {
+		addNotification(customerID, getUserName(userID)+" replied about \""+book.Title+"\"", link)
+	} else {
+		addNotification(book.OwnerID, getUserName(userID)+" sent you a message about \""+book.Title+"\"",
+		link+"&customer_id="+strconv.Itoa(userID))
+	}
 	sendJSON(w, http.StatusCreated, map[string]string{"message": "sent"})
 }
 

@@ -79,4 +79,7 @@
 
     search.addEventListener('input', render);
     sort.addEventListener('change', render);
-    loadBooks().then(data => { books = data; rend
+    loadBooks().then(data => { books = data; render(); });
+  </script>
+</body>
+</html>
