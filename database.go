@@ -51,7 +51,8 @@ func createTables() {
 			for_lend    INTEGER NOT NULL DEFAULT 0,
 			for_sale    INTEGER NOT NULL DEFAULT 0,
 			price       REAL NOT NULL DEFAULT 0,
-			status      TEXT NOT NULL DEFAULT 'available'
+			status      TEXT NOT NULL DEFAULT 'available',
+			cover       TEXT NOT NULL DEFAULT ''
 		)`,
 
 		// Borrow requests (status: pending / approved / rejected / returned)
@@ -99,6 +100,16 @@ func createTables() {
 			created_at  TEXT NOT NULL,
 			UNIQUE(reviewer_id, reviewed_id)
 		)`,
+
+		// Chat messages (one chat = one book + one customer)
+		`CREATE TABLE IF NOT EXISTS messages (
+			id          INTEGER PRIMARY KEY AUTOINCREMENT,
+			book_id     INTEGER NOT NULL,
+			customer_id INTEGER NOT NULL,
+			sender_id   INTEGER NOT NULL,
+			text        TEXT NOT NULL,
+			created_at  TEXT NOT NULL
+		)`,
 	}
 
 	for _, statement := range tables {
@@ -107,4 +118,6 @@ func createTables() {
 			log.Fatal("could not create table: ", err)
 		}
 	}
+
+	db.Exec(`ALTER TABLE books ADD COLUMN cover TEXT NOT NULL DEFAULT ''`)
 }
