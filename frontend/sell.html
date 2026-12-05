@@ -86,6 +86,9 @@
       });
       if (r.status === 401) { location.href = 'login.html'; return; }
       if (!r.ok) { error.textContent = (r.data && r.data.error) || 'Could not list the book.'; error.style.display = 'block'; return; }
+
+            const coverOk = await uploadCover(r.data.id, document.getElementById('bookCover'));
+      if (!coverOk) alert('Book listed, but the cover upload failed (use JPG/PNG/WebP under 5 MB).');
       location.href = 'book.html?id=' + r.data.id;
     });
   </script>
