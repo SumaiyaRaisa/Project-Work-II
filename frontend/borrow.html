@@ -57,7 +57,7 @@
 
       grid.innerHTML = list.map(b => `
         <article class="book-card">
-          <div class="cover"><span>${esc(b.title.charAt(0))}</span></div>
+          <div class="cover">${coverHtml(b)}</div>
           <h3>${esc(b.title)}</h3>
           <p class="author">${esc(b.author)}</p>
           <div class="meta">
