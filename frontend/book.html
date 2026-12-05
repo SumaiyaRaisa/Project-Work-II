@@ -47,7 +47,7 @@
 
       detail.innerHTML = `
         <article class="detail">
-          <div class="cover"><span>${esc(b.title.charAt(0))}</span></div>
+          <div class="cover">${coverHtml(b)}</div>
           <div>
             <h1>${esc(b.title)}</h1>
             <p class="author">${esc(b.author)}</p>
@@ -64,7 +64,6 @@
             <div id="chatBox" style="margin-top:12px"></div>
             <p class="notice" id="msg"></p>
 
-            <p class="notice" id="msg"></p>
           </div>
         </article>`;
 
