@@ -28,6 +28,7 @@ type Book struct {
 	ForSale     bool    `json:"for_sale"`
 	Price       float64 `json:"price"`
 	Status      string  `json:"status"`
+	Cover       string  `json:"cover"`
 }
 
 // BookInput = what the client sends when adding/editing a book
