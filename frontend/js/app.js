@@ -55,3 +55,23 @@ function requireLogin() {
     });
   }
 })();
+
+// Uploads the chosen cover file for a book (does nothing if no file was chosen).
+async function uploadCover(bookId, fileInput) {
+  const file = fileInput && fileInput.files[0];
+  if (!file) return true;
+  const fd = new FormData();
+  fd.append('cover', file);
+  const res = await fetch('/books/' + bookId + '/cover', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }, // no Content-Type here
+    body: fd
+  });
+
+  const text = await res.text();
+  
+  return res.ok;
+}
+
+// Cover markup: real image if the book has one, otherwise the first letter.
+const coverHtml = (b) => b.cover ? `<img src="${esc(b.cover)}" alt="">` : `<span>${esc(b.title.charAt(0))}</span>`;
