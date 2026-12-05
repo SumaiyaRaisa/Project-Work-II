@@ -62,7 +62,7 @@
       const list = (r.ok ? r.data : []).slice(0, 4);
       document.getElementById('bookGrid').innerHTML = list.map(b => `
         <a class="card" href="book.html?id=${b.id}" style="text-decoration:none;color:inherit">
-          <div class="cover">${esc(b.title.charAt(0))}</div>
+          <div class="cover">${coverHtml(b)}</div>
           <h3>${esc(b.title)}</h3>
           <p class="author">${esc(b.author)}</p>
           <span class="tag">${b.for_lend ? 'For lending' : 'For sale'}</span>
