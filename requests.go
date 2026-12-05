@@ -272,3 +272,32 @@ func returnRequestHandler(w http.ResponseWriter, r *http.Request) {
 	updated, _ := findRequestByID(id)
 	sendJSON(w, http.StatusOK, updated)
 }
+// POST /requests/{id}/cancel  (borrower only, while still pending)
+func cancelRequestHandler(w http.ResponseWriter, r *http.Request) {
+	userID, err := getLoggedInUserID(r)
+	if err != nil {
+		sendError(w, http.StatusUnauthorized, err.Error())
+		return
+	}
+	id, err := getIDFromURL(r, "id")
+	if err != nil {
+		sendError(w, http.StatusBadRequest, "request id must be a number")
+		return
+	}
+	request, err := findRequestByID(id)
+	if err != nil {
+		sendError(w, http.StatusNotFound, "request not found")
+		return
+	}
+	if request.BorrowerID != userID {
+		sendError(w, http.StatusForbidden, "you can only cancel your own request")
+		return
+	}
+	if request.Status != "pending" {
+		sendError(w, http.StatusBadRequest, "only pending requests can be cancelled")
+		return
+	}
+	db.Exec("UPDATE borrow_requests SET status = 'cancelled' WHERE id = ?", id)
+	updated, _ := findRequestByID(id)
+	sendJSON(w, http.StatusOK, updated)
+}
