@@ -1,6 +1,10 @@
 # BookAlley
+**Course:** Project Work II  
+**Course Code:** CSE 0610 2250  
+**Department:** Computer Science and Engineering (CSE)
+**University:** Shahjalal University of Science and Technology (SUST)
 
-BookAlley is a web-based book sharing platform developed as a project for the CSE Web Technologies course. The platform is designed to make it easier for users to lend, borrow, sell, and buy books in one place.
+BookAlley is a web-based book sharing platform developed as a project for the CSE Project Work II course. The platform is designed to make it easier for users to lend, borrow, sell, and buy books in one place.
 
 ## Features
 
