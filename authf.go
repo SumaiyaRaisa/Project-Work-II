@@ -50,7 +50,7 @@ func registerHandler(w http.ResponseWriter, r *http.Request){
     	return
 	}
 	if len(input.Password) < 8 {
-		sendError(w, http.StatusBadRequest, "password must be at least 6 characters")
+		sendError(w, http.StatusBadRequest, "password must be at least 8 characters")
 		return
 	}
 
