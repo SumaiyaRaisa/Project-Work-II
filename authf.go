@@ -36,19 +36,28 @@ func registerHandler(w http.ResponseWriter, r *http.Request){
 		return
 	}
 	email := input.Email
-	found := false 
+	position :=-1 
 
 	for i := 0; i < len(email); i++ {
     	if email[i] == '@' {
-        	found = true 
+        	position = i 
         	break        
     	}
 	}
 
-	if found == false {
+	if position <0  {
     	sendError(w, http.StatusBadRequest, "email looks invalid")
     	return
 	}
+
+	domain:=email[position+1:]
+
+	if domain != "gmail.com" && domain != "yahoo.com" && domain != "student.sust.edu" {
+		sendError(w, http.StatusBadRequest, "only gmail.com, yahoo.com and student.sust.edu emails are allowed")
+		return
+	}
+
+
 	if len(input.Password) < 8 {
 		sendError(w, http.StatusBadRequest, "password must be at least 8 characters")
 		return
