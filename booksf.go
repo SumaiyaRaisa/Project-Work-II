@@ -24,7 +24,6 @@ func scanBook(s scanner) (Book, error) {
 	return b, err
 }
 
-
 // readBooks loops over query results and returns a list of books.
 // It also closes the rows when done.
 func readBooks(rows *sql.Rows) []Book {

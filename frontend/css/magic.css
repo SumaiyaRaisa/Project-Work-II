@@ -1,0 +1,125 @@
+/* magic.css: "storybook" theme. Load AFTER the other css files. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap');
+
+:root, [data-theme="light"] {
+  --bg:#fbf1da; --surface:rgba(255,250,236,.82); --text:#2a1d5a; --text-soft:#5b4a8f;
+  --accent:#b8861b; --accent-2:#e7b94a; --border:rgba(184,134,27,.55); --mg-ring:rgba(184,134,27,.45);
+  --mg-sky:linear-gradient(180deg,#fff6df 0%,#f8e7c6 55%,#e6d4f2 100%);
+  --mg-b1:#f6c8e4; --mg-b2:#c9d6ff; --mg-b3:#ffe19a; --mg-star:#c9981e; --mg-doodle:#8a6414;
+  --mg-castle:#7a6ab0; --mg-castle-o:.3; --mg-window:#f6c453; --mg-glow:rgba(201,143,30,.45);
+  --mg-glass:rgba(255,248,230,.72); --mg-btn-text:#1a1450; --mg-dust:#d9a21f;
+  --mg-foil:linear-gradient(90deg,#7a5410,#c98f1e,#5a3d96,#c98f1e,#7a5410);
+}
+[data-theme="dark"] {
+  --bg:#070d2e; --surface:rgba(16,26,86,.6); --text:#fff4d6; --text-soft:#b9c6f5;
+  --accent:#f6c453; --accent-2:#ffe9a8; --border:rgba(246,196,83,.5); --mg-ring:rgba(246,196,83,.35);
+  --mg-sky:linear-gradient(180deg,#060b2a 0%,#0f1b63 55%,#3b2b7d 100%);
+  --mg-b1:#3a2a9a; --mg-b2:#8a2a86; --mg-b3:#12609c; --mg-star:#fff4c2; --mg-doodle:#f6c453;
+  --mg-castle:#0a1038; --mg-castle-o:.85; --mg-window:#ffd36a; --mg-glow:rgba(246,196,83,.5);
+  --mg-glass:rgba(8,14,56,.62); --mg-btn-text:#1a1450; --mg-dust:#ffe08a;
+  --mg-foil:linear-gradient(90deg,#b8801a,#ffe08a,#f6c453,#fff3c0,#b8801a);
+}
+[data-theme="dark"] .auth-container {
+  --card-bg:rgba(14,24,80,.72); --card-border:rgba(246,196,83,.5); --text:#fff4d6; --muted:#b9c6f5;
+  --accent:#f6c453; --accent-hover:#ffe08a; --accent-text:#1a1450; --input-bg:rgba(255,255,255,.07); --shadow:0 14px 40px rgba(0,0,0,.55);
+}
+[data-theme="light"] .auth-container {
+  --card-bg:rgba(255,250,236,.85); --card-border:rgba(184,134,27,.55); --text:#2a1d5a; --muted:#5b4a8f;
+  --accent:#b8861b; --accent-hover:#8f6610; --accent-text:#fff; --input-bg:#fffdf6; --shadow:0 14px 40px rgba(120,90,30,.2);
+}
+
+html { scroll-behavior:smooth; }
+body { min-height:100vh; }
+::selection { background:var(--accent); color:#1a1450; }
+::-webkit-scrollbar { width:10px; } ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:8px; }
+
+/* ---- sky, castle, stars (created by magic.js) ---- */
+#mg-bg, #mg-doodles { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+#mg-bg { background:var(--mg-sky); }
+#mg-bg i { position:absolute; will-change:transform; }
+#mg-bg .b { border-radius:50%; filter:blur(90px); opacity:.35; }
+#mg-bg .b1 { width:44vmax; height:44vmax; left:-12vmax; top:-14vmax; background:var(--mg-b1); animation:mgb1 26s ease-in-out infinite alternate; }
+#mg-bg .b2 { width:40vmax; height:40vmax; right:-12vmax; top:10vmax; background:var(--mg-b2); animation:mgb2 30s ease-in-out infinite alternate; }
+#mg-bg .b3 { width:36vmax; height:36vmax; left:30%; bottom:-14vmax; background:var(--mg-b3); opacity:.28; animation:mgb1 34s ease-in-out infinite alternate-reverse; }
+#mg-bg i.s { width:3px; height:3px; border-radius:50%; background:var(--mg-star); opacity:.2; animation:mgtw var(--t) ease-in-out var(--d) infinite; }
+#mg-bg i.sp { width:var(--z); height:var(--z); background:var(--mg-star); clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); opacity:.3; animation:mgspin var(--t) ease-in-out var(--d) infinite; }
+#mg-bg i.shoot { width:130px; height:2px; background:linear-gradient(90deg,transparent,var(--mg-star)); opacity:0; top:var(--y); left:var(--x); animation:mgshoot 17s linear var(--d) infinite; }
+#mg-bg .castle { position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:min(94vw,780px); fill:var(--mg-castle); opacity:var(--mg-castle-o); }
+#mg-bg .castle .w { fill:var(--mg-window); animation:mgtw 3.4s ease-in-out infinite; }
+#mg-bg .castle .w:nth-of-type(2n) { animation-delay:-1.3s; } #mg-bg .castle .w:nth-of-type(3n) { animation-delay:-2.2s; }
+#mg-doodles svg.d { position:absolute; width:var(--s); height:var(--s); left:var(--x); top:var(--y); fill:none; stroke:var(--mg-doodle);
+  stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; opacity:.22; filter:url(#mg-wobble); animation:mgfloat var(--t) ease-in-out var(--d) infinite alternate; }
+
+/* ---- header and golden-framed cards ---- */
+header, .navbar { position:sticky; top:0; z-index:30; background:var(--mg-glass); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-bottom:2px solid transparent; border-image:linear-gradient(90deg,transparent,var(--accent),transparent) 1; }
+.logo { font-family:'Cinzel Decorative',serif; letter-spacing:.03em; }
+.book-card, .card, .path, .panel, .auth-card, .lend-card, .sell-card, .detail {
+  position:relative; background:var(--surface) !important; border:1.5px solid var(--border) !important; border-radius:14px !important;
+  outline:1px solid var(--mg-ring); outline-offset:-7px; box-shadow:0 10px 30px rgba(0,0,0,.22);
+  backdrop-filter:blur(12px) saturate(140%); -webkit-backdrop-filter:blur(12px) saturate(140%);
+}
+.chat-list, .msg.theirs { background:var(--surface) !important; border-color:var(--border) !important; }
+.book-card::before, .card::before, .path::before, .auth-card::before { content:"\2726"; position:absolute; top:6px; left:11px; font-size:12px; color:var(--accent); z-index:2; }
+.book-card::after, .card::after, .path::after, .auth-card::after { content:"\2726"; position:absolute; bottom:6px; right:11px; font-size:12px; color:var(--accent); z-index:2; }
+.book-card, .card, .path { transition:transform .3s, box-shadow .3s; }
+.book-card:hover, .card:hover, .path:hover { transform:translateY(-7px) rotate(-.5deg); box-shadow:0 20px 44px rgba(0,0,0,.3), 0 0 30px var(--mg-glow); }
+.cover { border:2px solid var(--accent) !important; box-shadow:inset 0 0 24px var(--mg-glow); }
+.cover span { font-family:'Cinzel Decorative',serif; }
+main, .section, .auth-container { animation:mgin .7s ease both; }
+
+/* ---- storybook typography ---- */
+h1, h2, .page-title, .card-title { font-family:'Cinzel Decorative',serif; }
+.hero h1 { font-size:clamp(28px,5vw,42px); line-height:1.3; }
+.hero h1, .page-title { background:var(--mg-foil); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:mgtext 8s linear infinite; }
+.hero::before { content:"Once upon a time\2026"; display:block; font-family:'Great Vibes',cursive; font-size:32px; color:var(--accent); margin-bottom:4px; }
+.sub { font-family:'Great Vibes',cursive; font-size:28px; font-style:normal; }
+.section-title::before, .section-title::after { content:"\2726"; color:var(--accent); margin:0 14px; font-size:.7em; }
+.book-card .author, .card .author, .detail .author { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; }
+.badge { border-color:var(--accent) !important; }
+
+nav a:not(.btn) { position:relative; }
+nav a:not(.btn)::after { content:""; position:absolute; left:0; right:0; bottom:-3px; height:2px; background:linear-gradient(90deg,transparent,var(--accent),transparent); transform:scaleX(0); transition:transform .3s; }
+nav a:not(.btn):hover::after { transform:scaleX(1); }
+
+/* ---- gold-foil buttons ---- */
+button, .btn { position:relative; overflow:hidden; }
+.btn:not(.ghost), .search button, .auth-btn, #lendForm button, #sellForm button, .send-form button, .page button.btn {
+  border:1px solid rgba(255,255,255,.4) !important; border-radius:999px !important; color:var(--mg-btn-text) !important;
+  font-family:'Cinzel Decorative',serif; font-weight:700; font-size:13px; letter-spacing:.04em;
+  background:linear-gradient(120deg,#b8801a,#ffe08a 35%,#f6c453 55%,#c98f1e) !important; background-size:220% 100% !important;
+  box-shadow:0 4px 14px var(--mg-glow), inset 0 1px 0 rgba(255,255,255,.55); transition:transform .25s, box-shadow .3s, background-position .6s;
+}
+.btn:not(.ghost):hover, .search button:hover, .auth-btn:hover, #lendForm button:hover, #sellForm button:hover, .send-form button:hover, .page button.btn:hover {
+  background-position:100% 0 !important; transform:translateY(-3px) scale(1.04); box-shadow:0 10px 30px var(--mg-glow), 0 0 16px var(--mg-glow); opacity:1;
+}
+.btn.ghost { background:transparent !important; color:var(--text) !important; border:1.5px solid var(--accent) !important; border-radius:999px !important; font-family:'Cinzel Decorative',serif; font-size:13px; transition:transform .25s, box-shadow .3s; }
+.btn.ghost:hover { transform:translateY(-3px); box-shadow:0 0 22px var(--mg-glow); }
+.btn:not(.ghost)::after, .search button::after, .auth-btn::after, #lendForm button::after, #sellForm button::after, .send-form button::after {
+  content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%); transform:translateX(-120%); pointer-events:none;
+}
+.btn:not(.ghost):hover::after, .search button:hover::after, .auth-btn:hover::after, #lendForm button:hover::after, #sellForm button:hover::after, .send-form button:hover::after { transform:translateX(120%); transition:transform .7s; }
+.search { border-radius:999px; overflow:hidden; border:1.5px solid var(--accent) !important; }
+.theme-btn { border-radius:999px !important; border:1px solid var(--accent) !important; transition:box-shadow .3s, transform .25s; }
+.theme-btn:hover { box-shadow:0 0 18px var(--mg-glow); transform:translateY(-2px); background:transparent !important; }
+button:active, .btn:active { transform:scale(.96) !important; }
+input:focus, select:focus, textarea:focus { border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--mg-glow) !important; outline:none; }
+
+/* ---- click effects and pixie dust (created by magic.js) ---- */
+.mg-ripple { position:absolute; border-radius:50%; background:rgba(255,255,255,.65); transform:scale(0); animation:mgrip .6s ease-out forwards; pointer-events:none; }
+.mg-spark, .mg-dust { position:fixed; z-index:9999; pointer-events:none; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); }
+.mg-spark { width:14px; height:14px; animation:mgspark .9s ease-out forwards; }
+.mg-dust { background:var(--mg-dust); animation:mgdust .9s ease-out forwards; }
+
+@keyframes mgb1 { to { transform:translate(14vmax,10vmax) scale(1.15); } }
+@keyframes mgb2 { to { transform:translate(-12vmax,8vmax) scale(1.2); } }
+@keyframes mgtw { 0%,100% { opacity:.12; transform:scale(1); } 50% { opacity:1; transform:scale(1.8); } }
+@keyframes mgspin { 0%,100% { opacity:.15; transform:scale(.7) rotate(0); } 50% { opacity:.95; transform:scale(1.3) rotate(45deg); } }
+@keyframes mgshoot { 0% { transform:translate(0,0) rotate(24deg); opacity:0; } 1% { opacity:1; } 6% { transform:translate(55vw,26vh) rotate(24deg); opacity:0; } 100% { opacity:0; } }
+@keyframes mgfloat { from { transform:translate(0,0) rotate(-8deg); } to { transform:translate(22px,-34px) rotate(10deg); } }
+@keyframes mgtext { to { background-position:250% 0; } }
+@keyframes mgin { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+@keyframes mgrip { to { transform:scale(1); opacity:0; } }
+@keyframes mgspark { from { transform:translate(0,0) scale(1) rotate(0); opacity:1; } to { transform:translate(var(--dx),var(--dy)) scale(0) rotate(200deg); opacity:0; } }
+@keyframes mgdust { from { transform:translate(0,0) scale(1); opacity:1; } to { transform:translate(var(--dx),var(--dy)) scale(0); opacity:0; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }

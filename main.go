@@ -51,6 +51,7 @@ func main() {
 
 	// ---- Ratings / reputation ----
 	mux.HandleFunc("POST /users/{id}/review", addReviewHandler)
+	mux.HandleFunc("GET /name-available", nameAvailableHandler)
 
 	// ---- Chat ----
 	mux.HandleFunc("POST /books/{id}/messages", sendMessageHandler)

@@ -129,4 +129,6 @@ func createTables() {
 	}
 
 	db.Exec(`ALTER TABLE books ADD COLUMN cover TEXT NOT NULL DEFAULT ''`)
+	// the database itself refuses two users with the same name (ignoring upper/lower case)
+	db.Exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_users_name ON users(name COLLATE NOCASE)`)
 }

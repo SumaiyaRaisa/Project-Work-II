@@ -35,6 +35,14 @@ func registerHandler(w http.ResponseWriter, r *http.Request){
 		sendError(w, http.StatusBadRequest, "name and email are required")
 		return
 	}
+	// no two users can have the same name (upper/lower case is ignored)
+	var nameCount int
+	db.QueryRow("SELECT COUNT(*) FROM users WHERE LOWER(name) = LOWER(?)", input.Name).Scan(&nameCount)
+	if nameCount > 0 {
+		sendError(w, http.StatusConflict, "this name is already taken, please choose another")
+		return
+	}
+
 	email := input.Email
 	position :=-1 
 
@@ -80,8 +88,12 @@ func registerHandler(w http.ResponseWriter, r *http.Request){
 
 
 	result, err := db.Exec("INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
-		input.Name, input.Email, string(hash))
+	input.Name, input.Email, string(hash))
 	if err != nil {
+		if strings.Contains(err.Error(), "UNIQUE") {
+			sendError(w, http.StatusConflict, "this name or email is already taken")
+			return
+		}
 		sendError(w, http.StatusInternalServerError, "could not create user")
 		return
 	}
@@ -224,6 +236,14 @@ func updateProfileHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// the new name must not belong to someone else
+	var nameCount int
+	db.QueryRow("SELECT COUNT(*) FROM users WHERE LOWER(name) = LOWER(?) AND id != ?", input.Name, userID).Scan(&nameCount)
+	if nameCount > 0 {
+		sendError(w, http.StatusConflict, "this name is already taken, please choose another")
+		return
+	}
+
 	_, err = db.Exec("UPDATE users SET name = ?, bio = ?, city = ? WHERE id = ?",
 		input.Name, input.Bio, input.City, userID)
 	if err != nil {
@@ -233,4 +253,12 @@ func updateProfileHandler(w http.ResponseWriter, r *http.Request) {
 
 	profile, _ := buildProfile(userID, true)
 	sendJSON(w, http.StatusOK, profile)
+}
+
+// GET /name-available?name=Sam
+func nameAvailableHandler(w http.ResponseWriter, r *http.Request) {
+	name := strings.TrimSpace(r.URL.Query().Get("name"))
+	var count int
+	db.QueryRow("SELECT COUNT(*) FROM users WHERE LOWER(name) = LOWER(?)", name).Scan(&count)
+	sendJSON(w, http.StatusOK, map[string]bool{"available": name != "" && count == 0})
 }
